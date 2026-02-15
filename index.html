@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Don't Let The Internet Teach Your Child About Sex</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: #1a1a1a;
+            background: #ffffff;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .narrow-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* HERO SECTION - Premium */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.35em;
+            font-weight: 400;
+            opacity: 0.95;
+            margin-bottom: 50px;
+            line-height: 1.6;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-image {
+            max-width: 700px;
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            margin: 50px auto 0;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            border: 4px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .hero-image:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* CONTENT SECTIONS */
+        .section {
+            padding: 100px 20px;
+        }
+        
+        .section-alternate {
+            background: linear-gradient(180deg, #fafbfc 0%, #ffffff 100%);
+        }
+        
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            margin-bottom: 30px;
+            color: #1a1a1a;
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: -0.5px;
+        }
+        
+        p {
+            font-size: 1.15em;
+            margin-bottom: 25px;
+            color: #4a5568;
+            font-weight: 400;
+            line-height: 1.8;
+        }
+        
+        /* CALLOUT BOXES - Premium */
+        .pain-box {
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+            border-left: 5px solid #f56565;
+            padding: 40px;
+            margin: 50px 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(245, 101, 101, 0.1);
+        }
+        
+        .pain-box p {
+            color: #742a2a;
+            font-weight: 500;
+            margin: 0;
+            font-size: 1.2em;
+        }
+        
+        .solution-box {
+            background: linear-gradient(135deg, #f0fff4 0%, #c6f6d5 100%);
+            border-left: 5px solid #48bb78;
+            padding: 40px;
+            margin: 50px 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(72, 187, 120, 0.1);
+        }
+        
+        .solution-box h3 {
+            margin-top: 0;
+            color: #22543d;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .solution-box p {
+            color: #22543d;
+            margin-bottom: 15px;
+        }
+        
+        /* PRODUCT SHOWCASE */
+        .product-showcase {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+        }
+        
+        .product-image {
+            max-width: 450px;
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+            margin: 50px auto;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        
+        .product-image:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.2);
+        }
+        
+        /* BENEFITS LIST - Premium */
+        .benefits-list {
+            margin: 50px 0;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-left: 4px solid #667eea;
+        }
+        
+        .benefit-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+        }
+        
+        .benefit-icon {
+            font-size: 1.5em;
+            color: #48bb78;
+            margin-right: 20px;
+            font-weight: bold;
+            min-width: 30px;
+        }
+        
+        .benefit-text {
+            font-size: 1.1em;
+            color: #2d3748;
+            line-height: 1.7;
+            margin: 0;
+        }
+        
+        /* CTA BUTTONS - Premium */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 22px 50px;
+            font-size: 1.3em;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            margin: 40px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 35px rgba(245, 87, 108, 0.4);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 45px rgba(245, 87, 108, 0.5);
+            background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+        }
+        
+        .cta-button:active {
+            transform: translateY(-1px);
+        }
+        
+        .cta-container {
+            text-align: center;
+            margin: 60px 0;
+        }
+        
+        /* SOCIAL PROOF SECTION */
+        .stats-container {
+        .discount-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 50px;
+            text-align: center;
+            border-radius: 20px;
+            margin: 60px 0;
+            box-shadow: 0 25px 50px rgba(245, 87, 108, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .discount-box::before {
+            content: '💎';
+            position: absolute;
+            font-size: 15em;
+            opacity: 0.1;
+            top: -50px;
+            right: -50px;
+            transform: rotate(-15deg);
+        }
+        
+        .discount-box h3 {
+            margin-top: 0;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .savings-text {
+            font-size: 2em;
+            font-weight: 800;
+            margin: 15px 0;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .discount-code {
+            background: white;
+            color: #f5576c;
+            padding: 20px 40px;
+            font-size: 2.2em;
+            font-weight: 900;
+            letter-spacing: 5px;
+            border-radius: 15px;
+            display: inline-block;
+            margin: 25px 0;
+            border: 4px dashed #f5576c;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            font-family: 'Inter', monospace;
+        }
+        
+        /* URGENCY BANNER */
+        .urgency-banner {
+            background: linear-gradient(90deg, #fc8181 0%, #f56565 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.15em;
+            border-radius: 10px;
+            margin: 40px 0;
+            box-shadow: 0 8px 20px rgba(245, 101, 101, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.9; }
+        }
+        
+        /* TESTIMONIAL SECTION (for future) */
+        .testimonial {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin: 40px 0;
+            border-left: 5px solid #667eea;
+        }
+        
+        /* FAQ SECTION - Premium */
+        .faq-item {
+            background: white;
+            padding: 35px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            border-left: 4px solid #e2e8f0;
+        }
+        
+        .faq-item:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left-color: #667eea;
+        }
+        
+        .faq-question {
+            font-weight: 700;
+            font-size: 1.25em;
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .faq-answer {
+            color: #4a5568;
+            line-height: 1.8;
+            margin: 0;
+        }
+        
+        /* SOCIAL PROOF SECTION */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 3em;
+            font-weight: 900;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .stat-label {
+            font-size: 1.1em;
+            color: #4a5568;
+            font-weight: 500;
+        }
+        
+        /* FOOTER */
+        .footer {
+            background: #1a202c;
+            color: #a0aec0;
+            padding: 60px 20px 40px;
+            text-align: center;
+            font-size: 0.95em;
+        }
+        
+        .footer p {
+            color: #a0aec0;
+            margin-bottom: 10px;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2em;
+            }
+            
+            h2 {
+                font-size: 2em;
+            }
+            
+            .subtitle {
+                font-size: 1.1em;
+            }
+            
+            .hero {
+                padding: 60px 20px 50px;
+            }
+            
+            .section {
+                padding: 60px 20px;
+            }
+            
+            .benefit-item {
+                flex-direction: column;
+            }
+            
+            .benefit-icon {
+                margin-bottom: 10px;
+            }
+            
+            .discount-code {
+                font-size: 1.5em;
+                letter-spacing: 3px;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* ACCESSIBILITY */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            border: 0;
+        }
+        
+        /* SMOOTH SCROLLING */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* SELECTION COLOR */
+        ::selection {
+            background: #667eea;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO SECTION -->
+<div class="hero">
+    <div class="hero-content">
+        <div class="narrow-container">
+            <h1>Your Child Will Learn About Sex.<br/>The Question Is: From Who?</h1>
+            <div class="subtitle">The Internet? Their Friends? Pornography?<br/>Or From YOU... With Confidence, Calm, and Truth?</div>
+            <img src="https://i.imgur.com/rKR7CmX.png" alt="Parent having calm conversation with child" class="hero-image">
+        </div>
+    </div>
+</div>
+
+<!-- OPENING SECTION -->
+<div class="section">
+    <div class="narrow-container">
+        <div class="pain-box">
+            <p><strong>If you're reading this, you already know the truth:</strong> Your child is going to encounter explicit content, confusing messages about relationships, and graphic sexual material online. The average age is now 11 years old. Maybe younger.</p>
+        </div>
+
+        <p>And when that moment comes, they'll have questions.</p>
+
+        <p>Will they come to you? Or will they turn to Google, Reddit, or worse... letting algorithms designed for engagement, not education, shape their understanding of intimacy, bodies, and relationships?</p>
+
+        <p><strong>Here's what most parents don't realize:</strong></p>
+
+        <p>It's not just "the talk" anymore. It's dozens of conversations about consent, online safety, porn, sexting, gender, identity, peer pressure, and digital privacy. And you can't just wing it when your 10-year-old asks what a word means that they saw on TikTok.</p>
+
+        <p>You freeze. You panic. You say "we'll talk about it later" — and the moment is gone.</p>
+
+        <p>And your child learns that <em>you</em> can't handle these topics. So they won't ask again.</p>
+    </div>
+</div>
+
+<!-- PROBLEM SECTION -->
+<div class="section section-alternate">
+    <div class="narrow-container">
+        <h2>The Real Problem Isn't The Conversation Itself...</h2>
+
+        <p>It's that you don't know:</p>
+
+        <div class="benefits-list">
+            <div class="benefit-item">
+                <span class="benefit-icon">✓</span>
+                <p class="benefit-text">What words to use that won't make it awkward</p>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">✓</span>
+                <p class="benefit-text">How to explain things in an age-appropriate way</p>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">✓</span>
+                <p class="benefit-text">When to bring up topics before they encounter them online</p>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">✓</span>
+                <p class="benefit-text">How to stay calm when they ask shocking questions</p>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">✓</span>
+                <p class="benefit-text">What to say about pornography that actually protects them</p>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">✓</span>
+                <p class="benefit-text">How to teach consent without scaring them</p>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">✓</span>
+                <p class="benefit-text">How to handle tech safety conversations without sounding preachy</p>
+            </div>
+        </div>
+
+        <p>You love your child fiercely. You'd do anything to protect them. But when it comes to <em>these</em> conversations, you feel completely unprepared.</p>
+
+        <div class="solution-box">
+            <h3>What If You Had The Exact Words To Say?</h3>
+            <p>What if you had <strong>scripted, word-for-word conversations</strong> that you could use — or adapt — for every awkward topic? What if you could finally stop avoiding these talks and start having them with confidence?</p>
+        </div>
+    </div>
+</div>
+
+<!-- PRODUCT SHOWCASE -->
+<div class="product-showcase">
+    <div class="narrow-container">
+        <h2>Introducing: "Don't Let The Internet Teach Your Child About Sex"</h2>
+        
+        <img src="https://i.imgur.com/yVYjBz4.png" alt="Don't Let The Internet Teach Your Child About Sex Guide" class="product-image">
+
+        <p style="font-size: 1.25em; color: #2d3748; font-weight: 500; max-width: 700px; margin: 30px auto;">This isn't another parenting philosophy book that tells you "communication is important."</p>
+
+        <p style="font-size: 1.25em; color: #2d3748; font-weight: 600; max-width: 700px; margin: 30px auto;"><strong>This is a practical, scripted guide</strong> that gives you the exact words to use for the conversations you've been avoiding.</p>
+    </div>
+</div>
+
+<!-- BENEFITS SECTION -->
+<div class="section">
+    <div class="narrow-container">
+        <h2 style="text-align: center; margin-bottom: 60px;">Inside, You'll Get:</h2>
+
+        <div class="benefits-list">
+            <div class="benefit-item">
+                <span class="benefit-icon">✓</span>
+                <p class="benefit-text"><strong>Word-for-word scripts</strong> for talking about puberty, sex, pornography, consent, and online safety</p>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">✓</span>
+                <p class="benefit-text"><strong>Age-appropriate language</strong> so you're never explaining too much or too little</p>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">✓</span>
+                <p class="benefit-text"><strong>Conversation starters</strong> that make it easy and natural, not forced</p>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">✓</span>
+                <p class="benefit-text"><strong>Responses to difficult questions</strong> kids actually ask (so you're never caught off-guard)</p>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">✓</span>
+                <p class="benefit-text"><strong>Tech safety scripts</strong> covering social media, texting, privacy, and digital boundaries</p>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">✓</span>
+                <p class="benefit-text"><strong>Modern relationship guidance</strong> including LGBTQ+ topics, gender identity, and healthy vs unhealthy relationships</p>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">✓</span>
+                <p class="benefit-text"><strong>The "Pornography Talk"</strong> — handled with calm, clarity, and without shame</p>
+            </div>
+        </div>
+
+        <div class="urgency-banner">
+            ⏰ Every day you wait is another day the internet is teaching your child instead of you
+        </div>
+    </div>
+</div>
+
+<!-- WHO THIS IS FOR -->
+<div class="section section-alternate">
+    <div class="narrow-container">
+        <h2 style="text-align: center;">This Guide Is For You If:</h2>
+
+        <div class="benefits-list">
+            <div class="benefit-item">
+                <span class="benefit-icon">→</span>
+                <p class="benefit-text">You're terrified of saying the "wrong thing" and damaging your child</p>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">→</span>
+                <p class="benefit-text">You keep putting off "the talk" because you don't know where to start</p>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">→</span>
+                <p class="benefit-text">Your child has already asked questions that made you freeze</p>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">→</span>
+                <p class="benefit-text">You want to protect your child without sheltering them from reality</p>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">→</span>
+                <p class="benefit-text">You didn't get good sex education yourself and feel lost</p>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">→</span>
+                <p class="benefit-text">You want your child to come to YOU with questions, not Google</p>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">→</span>
+                <p class="benefit-text">You know these conversations matter but you're paralyzed by anxiety</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- REALITY CHECK -->
+<div class="section">
+    <div class="narrow-container">
+        <h2>Here's The Truth:</h2>
+
+        <p style="font-size: 1.2em; margin-bottom: 30px;">Your child is growing up in a world where:</p>
+
+        <p style="font-size: 1.1em;">✗ Pornography is accessible in 3 clicks<br/>
+        ✗ "Sex ed" comes from social media influencers<br/>
+        ✗ Consent is barely understood<br/>
+        ✗ Online predators pose as peers<br/>
+        ✗ Sexting is normalized by age 13<br/>
+        ✗ Body image issues start in elementary school</p>
+
+        <p style="font-size: 1.25em; font-weight: 600; margin-top: 40px;"><strong>You can't stop them from encountering this world.</strong></p>
+
+        <p style="font-size: 1.2em;">But you CAN equip them to navigate it with healthy understanding, strong boundaries, and the confidence to come to you when things get confusing or scary.</p>
+
+        <p style="font-size: 1.2em;"><em>And it starts with YOU being brave enough to have these conversations first.</em></p>
+    </div>
+</div>
+
+<!-- SOCIAL PROOF & URGENCY -->
+<div class="section section-alternate">
+    <div class="narrow-container">
+        
+        <!-- SOCIAL PROOF BOX -->
+        <div style="background: linear-gradient(135deg, #f0fff4 0%, #c6f6d5 100%); border-left: 5px solid #48bb78; padding: 50px; margin: 60px 0; border-radius: 20px; box-shadow: 0 15px 40px rgba(72, 187, 120, 0.15); text-align: center;">
+            <h3 style="margin-top: 0; color: #22543d; font-size: 2em; margin-bottom: 20px; font-family: 'Playfair Display', serif;">Join Thousands of Parents Who've Stopped Avoiding These Conversations</h3>
+            <p style="color: #22543d; font-size: 1.2em; margin-bottom: 20px;">Parents just like you are using these exact scripts to have calm, confident conversations with their children about sex, safety, and relationships.</p>
+            <p style="color: #22543d; font-size: 1.15em; font-weight: 600; margin: 0;">You don't have to figure this out alone. The words are already written for you.</p>
+        </div>
+
+        <div class="discount-box">
+            <h3>🎁 LIMITED TIME OFFER 🎁</h3>
+            <p class="savings-text">SAVE $5 TODAY</p>
+            <p style="font-size: 1.2em; margin: 20px 0;">Use discount code at checkout:</p>
+            <div class="discount-code">CLARITY10</div>
+            <p style="margin: 20px 0 0; font-size: 1.05em; opacity: 0.95;">This discount won't last forever. Grab it while you can.</p>
+        </div>
+    </div>
+</div>
+
+<!-- COST OF INACTION -->
+<div class="section">
+    <div class="narrow-container">
+        <h2>The Cost Of Doing Nothing?</h2>
+
+        <p style="font-size: 1.2em; margin-bottom: 30px;">A child who learns about sex from:</p>
+
+        <p style="font-size: 1.1em; line-height: 2;">
+        ❌ Pornography (violence, degradation, unrealistic expectations)<br/>
+        ❌ Social media (misinformation, peer pressure, comparison)<br/>
+        ❌ Friends (myths, bravado, confusion)<br/>
+        ❌ Silence (shame, secrecy, isolation)</p>
+
+        <p style="font-size: 1.2em; font-weight: 600; margin: 40px 0 30px; text-align: center;">versus</p>
+
+        <p style="font-size: 1.1em; line-height: 2;">
+        ✅ A parent who calmly explains<br/>
+        ✅ A parent who creates safety<br/>
+        ✅ A parent who uses the right words<br/>
+        ✅ A parent who builds trust</p>
+
+        <p style="font-size: 1.4em; font-weight: 700; margin-top: 50px; text-align: center; color: #667eea;"><strong>Which legacy do you want to leave?</strong></p>
+
+        <div class="urgency-banner">
+            🔥 They're already curious. They're already asking questions (just maybe not to you yet).
+        </div>
+
+        <div class="cta-container">
+            <a href="https://claritytalks.gumroad.com/l/xbwiaf" class="cta-button">Get The Guide Now →</a>
+            <p style="font-size: 1.2em; margin-top: 20px;"><strong>One-time investment.</strong> Lifetime of confident conversations.<br/>
+            <span style="color: #f5576c; font-size: 1.1em; font-weight: 600;">💰 Don't forget to use code <strong>CLARITY10</strong> for $5 off!</span></p>
+        </div>
+    </div>
+</div>
+
+<!-- TRANSFORMATION -->
+<div class="section section-alternate">
+    <div class="narrow-container">
+        <h2>Imagine This Instead:</h2>
+
+        <p style="font-size: 1.2em;">Your child comes to you with a question about something they saw online.</p>
+
+        <p style="font-size: 1.2em;">Instead of panic, you feel calm.</p>
+
+        <p style="font-size: 1.2em;">You know exactly what to say. You've practiced this. You open the guide, use the script, and have a real conversation that brings you closer together.</p>
+
+        <p style="font-size: 1.2em;">Your child leaves feeling informed, not ashamed. Safe, not scared. And most importantly, they know they can <strong>always come to you</strong>.</p>
+
+        <p style="font-size: 1.25em; font-weight: 600; margin-top: 40px;">That's not a fantasy. That's what this guide makes possible.</p>
+
+        <div class="solution-box" style="margin-top: 50px;">
+            <h3>Your Child Deserves Accurate Information From Someone Who Loves Them</h3>
+            <p>Not from strangers on the internet. Not from algorithms. Not from explicit content designed to shock and addict.</p>
+            <p style="font-size: 1.3em; font-weight: 700; margin-bottom: 0;"><strong>From YOU.</strong></p>
+        </div>
+    </div>
+</div>
+
+<!-- FAQ -->
+<div class="section">
+    <div class="narrow-container">
+        <h2 style="text-align: center; margin-bottom: 60px;">Common Questions:</h2>
+
+        <div class="faq-item">
+            <div class="faq-question">Q: My child is only 8. Isn't it too early?</div>
+            <p class="faq-answer">A: The average age kids encounter pornography is 11. Many younger. This guide helps you have age-appropriate conversations at every stage, so you're always one step ahead, not scrambling to react.</p>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Q: What if I make it awkward?</div>
+            <p class="faq-answer">A: The scripts are designed to be calm and natural. You're not giving a lecture — you're opening a door. Even if it feels weird at first, your child will remember that you tried. That matters more than perfection.</p>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Q: I'm not comfortable with some topics myself. Can I still use this?</div>
+            <p class="faq-answer">A: Absolutely. The guide helps you work through your own discomfort while giving you language that's clear, shame-free, and appropriate. You don't have to be an expert. You just have to care enough to try.</p>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Q: Will this work for teenagers too, or is it too late?</div>
+            <p class="faq-answer">A: It's never too late. Teens need these conversations just as much (sometimes more). The guide includes scripts for older kids who may have already encountered content online.</p>
+        </div>
+
+        <div class="pain-box" style="margin-top: 60px;">
+            <p><strong>Here's what happens if you don't act:</strong><br/><br/>
+            The conversation keeps getting harder. Your child keeps getting older. The gap between what they know and what you think they know keeps growing. And one day, they stop asking you questions altogether.</p>
+        </div>
+    </div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="section section-alternate">
+    <div class="narrow-container">
+        <p style="font-size: 1.3em; text-align: center; margin-bottom: 30px;">You can't protect them from the world.</p>
+
+        <p style="font-size: 1.3em; text-align: center; margin-bottom: 30px;">But you can prepare them for it.</p>
+
+        <p style="font-size: 1.4em; font-weight: 700; text-align: center; margin-bottom: 50px;">And it starts today.</p>
+
+        <div style="text-align: center; background: linear-gradient(135deg, #fff9e6 0%, #fef5e7 100%); padding: 25px; border-radius: 15px; margin: 40px 0; border-left: 5px solid #f5576c;">
+            <p style="margin: 0; font-size: 1.2em;"><strong style="color: #f5576c;">⚡ REMEMBER:</strong> Use code <strong style="font-size: 1.3em; color: #f5576c;">CLARITY10</strong> at checkout to save $5</p>
+        </div>
+
+        <div class="cta-container">
+            <a href="https://claritytalks.gumroad.com/l/xbwiaf" class="cta-button">Yes, I'm Ready To Lead These Conversations →</a>
+        </div>
+
+        <p style="text-align: center; font-size: 1.15em; color: #4a5568; margin-top: 80px; line-height: 1.8;">
+            Your child is counting on you to be their guide in a confusing world.<br/>
+            Don't let the internet get there first.<br/><br/>
+            <strong style="color: #2d3748; font-size: 1.1em;">— You've got this. And now you've got the words to prove it.</strong>
+        </p>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <div class="container">
+        <p>© 2026 Clarity Talks. All rights reserved.</p>
+        <p style="margin-top: 20px; font-size: 0.9em;">Empowering parents to have confident conversations with their children.</p>
+    </div>
+</div>
+
+</body>
+  </html>
